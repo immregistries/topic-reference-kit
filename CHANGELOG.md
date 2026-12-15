@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.31.0
+
+- **Small Group Topic Reference type** (`small-group`, version 1): the plan,
+  working record, and closing record of one Small Group, a work group whose
+  members commit to meet for one cycle. Sections SG-1 About This Work Group to
+  SG-8 Closeout and Handoff, and the appendix SG-9 Resources, each with a
+  fixed heading ID; the group's scope goes in the front section's Scope. Its
+  guidance holds the lifecycle and a kickoff review question set, K-1 to K-6.
+  It may be public or private. Create one with
+  `new_topic_reference.py --reference-type small-group`; see
+  `types/small-group/guidance.md`.
+- To adopt: nothing for existing projects. Refresh `process/` or `_process/`
+  to create one.
+
+**Upgrade impact:** none
+
 ## v0.30.0
 
 - **Renamed to `topic-reference-kit`.** The repository is now

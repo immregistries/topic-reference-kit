@@ -39,7 +39,7 @@ is at one of two stages (see guidance/TopicReference.md):
 
 A Topic Reference also has a type (see tools/reference_types.py and types/):
 the general type unless --reference-type names another, such as
-country-orientation or technical-assistance-brief, whose sections, products,
+country-orientation, technical-assistance-brief, or small-group, whose sections, products,
 and rules are then created and recorded in guide.json.
 
 The project is created from templates/topic-reference/project/ and the files of

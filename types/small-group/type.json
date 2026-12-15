@@ -1,0 +1,75 @@
+{
+  "id": "small-group",
+  "name": "Small Group Topic Reference",
+  "version": 1,
+  "description": "The plan, working record, and closing record of one Small Group: a work group whose members commit to meet for one cycle. Written before recruiting, kept current while the group meets, and kept unchanged as the record after it closes.",
+  "topicTypes": [],
+  "sections": [
+    {
+      "id": "about-this-group",
+      "code": "SG-1",
+      "title": "About This Work Group",
+      "navLabel": "About",
+      "purpose": "Why the group exists, the larger effort it belongs to, the cycle dates and working day, and the commitment asked of Group members. Written before recruiting."
+    },
+    {
+      "id": "planned-deliverables",
+      "code": "SG-2",
+      "title": "Planned Deliverables",
+      "navLabel": "Planned",
+      "purpose": "What the group intends to produce, such as guidance, tests, or software, and where each will live. Written before recruiting."
+    },
+    {
+      "id": "how-the-work-is-divided",
+      "code": "SG-3",
+      "title": "How the Work Is Divided",
+      "navLabel": "Teams",
+      "purpose": "The teams or sub-groups, who leads each, and what each owns. Written after the kickoff review round."
+    },
+    {
+      "id": "participants-and-roles",
+      "code": "SG-4",
+      "title": "Participants and Roles",
+      "navLabel": "Participants",
+      "purpose": "The Group and Reviewer participants, with their organizations and roles, as the Small Group's roster in InteropHub lists them. Never email addresses. Kept current throughout."
+    },
+    {
+      "id": "starting-information",
+      "code": "SG-5",
+      "title": "Starting Information and Questions",
+      "navLabel": "Starting Point",
+      "purpose": "What the group already knows, the questions it starts with, and the answers as they come in. Written for the kickoff, then kept current."
+    },
+    {
+      "id": "meeting-record",
+      "code": "SG-6",
+      "title": "Meeting Record",
+      "navLabel": "Meetings",
+      "purpose": "One short entry per meeting: its date, the decisions made, the assignments given, and a link to the meeting's notes. Added after each meeting."
+    },
+    {
+      "id": "actual-deliverables",
+      "code": "SG-7",
+      "title": "Actual Deliverables",
+      "navLabel": "Delivered",
+      "purpose": "What the group produced, with links to where each now lives, and what changed from the plan. Written at closeout."
+    },
+    {
+      "id": "closeout-and-handoff",
+      "code": "SG-8",
+      "title": "Closeout and Handoff",
+      "navLabel": "Closeout",
+      "purpose": "What happens next and who owns it, the issues still open, and lessons for the next cycle. Written at closeout."
+    },
+    {
+      "id": "resources",
+      "code": "SG-9",
+      "title": "Appendix: Resources",
+      "navLabel": "Resources",
+      "purpose": "Links the group works from: its project plan, prior work, specifications, test tools, and the lasting topics its deliverables go to.",
+      "appendix": true
+    }
+  ],
+  "products": [],
+  "rules": {}
+}

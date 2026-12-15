@@ -69,6 +69,17 @@ class Definitions(unittest.TestCase):
         self.assertEqual({"the-question": "02-the-question.md", "applying-the-answer": "03-applying-the-answer.md"},
                          brief.file_names())
 
+    def test_small_group_sections(self):
+        group = reference_types.load("small-group")
+        self.assertEqual("Small Group Topic Reference", group.name)
+        self.assertEqual([f"SG-{n}" for n in range(1, 10)], [section.code for section in group.sections])
+        self.assertEqual([], group.visibility)
+        names = group.file_names()
+        self.assertEqual("02-about-this-group.md", names["about-this-group"])
+        self.assertEqual("07-meeting-record.md", names["meeting-record"])
+        self.assertEqual("09-closeout-and-handoff.md", names["closeout-and-handoff"])
+        self.assertEqual("85-resources.md", names["resources"])
+
     def test_an_unknown_type_names_the_known_ones(self):
         with self.assertRaises(reference_types.ReferenceTypeError) as caught:
             reference_types.load("no-such-type")
@@ -262,6 +273,59 @@ class TechnicalAssistanceBrief(unittest.TestCase):
         result = self.create(self.base / "public-brief", "public")
         self.assertNotEqual(0, result.returncode)
         self.assertIn("must be private", result.stderr)
+
+
+class SmallGroup(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.base = Path(self.temp.name).resolve()
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def create(self, target: Path, visibility: str) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            [sys.executable, str(TOOL), str(target), "--no-git", "--visibility", visibility,
+             "--kept-in", "workspace", "--hosting", "interophub", "--hub", "https://example.test/hub",
+             "--location", "Team Dropbox/Groups/Sample", "--title", "Sample Work Group", "--topic", "9",
+             "--topic-name", "Sample", "--reference-type", "small-group"],
+            capture_output=True, text=True,
+        )
+
+    def test_a_new_group_document_has_its_sections_and_passes_the_check(self):
+        target = self.base / "sample-group"
+        result = self.create(target, "private")
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertIn("Created the private Standing Small Group Topic Reference", result.stdout)
+        guide = json.loads((target / "guide.json").read_text(encoding="utf-8"))
+        self.assertEqual("small-group", guide["referenceType"])
+        self.assertEqual(1, guide["referenceTypeVersion"])
+        self.assertEqual("Meetings", guide["navLabels"]["meeting-record"])
+        self.assertEqual("Resources", guide["navLabels"]["resources"])
+        assembly = (target / "SampleGroup.qmd").read_text(encoding="utf-8")
+        self.assertIn("A Small Group Topic Reference", assembly)
+        order = [assembly.index(f"content/{name}") for name in
+                 ["01-related-work.md", "02-about-this-group.md", "07-meeting-record.md",
+                  "09-closeout-and-handoff.md", "85-resources.md", "90-working-decisions.md"]]
+        self.assertEqual(sorted(order), order)
+        self.assertIn("{#meeting-record}", (target / "content/07-meeting-record.md").read_text(encoding="utf-8"))
+
+        report = check_content.run_checks(target, ["INTERNAL-USE.md"])
+        self.assertEqual([], report.failures)
+        codes = [warning["code"] for warning in report.coded_warnings]
+        self.assertNotIn("SECTION_LABEL_LONG", codes)
+
+    def test_a_group_document_may_be_public(self):
+        target = self.base / "public-group"
+        result = subprocess.run(
+            [sys.executable, str(TOOL), str(target), "--no-git", "--visibility", "public",
+             "--title", "Open Work Group", "--topic", "9", "--topic-name", "Sample",
+             "--reference-type", "small-group"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(0, result.returncode, result.stderr)
+        guide = json.loads((target / "guide.json").read_text(encoding="utf-8"))
+        self.assertEqual("small-group", guide["referenceType"])
 
 
 class EverythingInContentIsPublished(unittest.TestCase):
