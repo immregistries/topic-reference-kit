@@ -169,6 +169,19 @@ class AppendixTests(unittest.TestCase):
         self.assertNotIn("Appendices", nav)
         self.assertEqual(build_guide.appendix_list(sections), [])
 
+    def test_a_front_section_takes_a_first_overview_link(self):
+        sections = build_guide.guide_sections(sections_body(3, 0), {})
+        front = [{"id": "executive-summary", "label": "Executive Summary"},
+                 {"id": "guide-what-changed", "label": "What changed"},
+                 {"id": "scope", "label": "Scope"}]
+        nav = build_guide.section_nav(sections, front)
+        self.assertTrue(nav.startswith(
+            '<a href="#executive-summary" '
+            'data-guide-sections="executive-summary guide-what-changed scope">Overview</a>'
+        ))
+        self.assertEqual(nav.count("<a "), 4)
+        self.assertNotIn("Overview", build_guide.section_nav(sections))
+
     def test_eight_chapters_warn(self):
         warnings = build_guide.chapter_warnings(build_guide.guide_sections(sections_body(8, 2), {}))
         self.assertEqual(len(warnings), 1)

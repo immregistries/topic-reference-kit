@@ -1,4 +1,5 @@
 [
+  {"version": "v0.32.0", "date": "2026-12-16", "upgradeImpact": "rebuild", "summary": "The guide's section bar opens with an Overview link, shows the annotation buttons as icons and counts, and scrolls without a scrollbar."},
   {"version": "v0.31.0", "date": "2026-12-15", "upgradeImpact": "none", "summary": "A Small Group Topic Reference type, for the plan and record of one work group's cycle."},
   {"version": "v0.30.0", "date": "2026-12-05", "upgradeImpact": "none", "summary": "The repository is renamed topic-reference-kit; the old name is still read and its URLs redirect."},
   {"version": "v0.29.0", "date": "2026-12-04", "upgradeImpact": "none", "summary": "A Technical Assistance Brief type, for an answer to one jurisdiction or partner's question."},

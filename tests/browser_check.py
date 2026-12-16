@@ -258,8 +258,8 @@ def main():
         screenshot(author, "wide-1-closed-author")
 
         # ---- The front section (Executive Summary, What changed, Scope) ----
-        check(author, "!Array.from(document.querySelectorAll('.aira-context-nav a')).some(a => ['#executive-summary', '#scope', '#guide-what-changed'].includes(a.getAttribute('href'))) && document.querySelectorAll('.aira-context-nav a').length === 1",
-              "The front section has entries in the section bar.")
+        check(author, "Array.from(document.querySelectorAll('.aira-context-nav a')).map(a => a.textContent + '=' + a.getAttribute('href')).join('|') === 'Overview=#executive-summary|Detail=#detail' && document.querySelector('.aira-context-nav a').getAttribute('aria-current') === 'page'",
+              "The section bar did not open with a current Overview link for the front section.")
         check(author, "document.getElementById('guide-rail-title').textContent === 'Overview' && Array.from(document.querySelectorAll('#guide-subnav a')).map(a => a.textContent).join('|') === 'Executive Summary|What changed|Scope'",
               "The right rail did not list the front section while the reader was in it.",
               "document.getElementById('guide-rail-title').textContent")

@@ -217,8 +217,14 @@ class GuideBuild(unittest.TestCase):
             'id="scope"', 'id="detail"')]
         self.assertEqual(sorted(order), order)
         nav = re.search(r'<nav class="aira-context-nav"[^>]*>(.*?)</nav>', self.page, re.DOTALL).group(1)
-        self.assertNotIn("executive-summary", nav)
+        links = re.findall(r"<a [^>]*>[^<]*</a>", nav)
+        self.assertEqual(
+            links[0],
+            '<a href="#executive-summary" '
+            'data-guide-sections="executive-summary guide-what-changed scope">Overview</a>',
+        )
         self.assertNotIn('href="#scope"', nav)
+        self.assertNotIn('href="#guide-what-changed"', nav)
         self.assertIn('"front": [{"id": "executive-summary"', self.page)
         self.assertIn("guide-scope-card--in", self.page)
         self.assertIn("guide-scope-card--undecided", self.page)

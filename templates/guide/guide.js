@@ -107,8 +107,9 @@
     markFlaggedNav();
   }
 
-  // The front section (Executive Summary, What changed, Scope) has no
-  // section-bar entry; while the reader is in it, the rail lists its parts.
+  // The front section (Executive Summary, What changed, Scope) has one
+  // section-bar entry, Overview; while the reader is in it, the rail lists
+  // its parts.
   var front = data.front || [];
 
   function isFront(section) {
@@ -187,6 +188,47 @@
     if (left < nav.scrollLeft || right > nav.scrollLeft + nav.clientWidth) {
       nav.scrollLeft = left - (nav.clientWidth - link.offsetWidth) / 2;
     }
+  }
+
+  // Mark the bar's edges that have hidden links, and let their arrows scroll.
+  var navScroller = document.querySelector(".guide-nav-scroller");
+  var nav = navScroller && navScroller.querySelector(".aira-context-nav");
+
+  function updateNavEdges() {
+    if (!nav) {
+      return;
+    }
+    var left = nav.scrollLeft > 1;
+    var right = nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 1;
+    navScroller.classList.toggle("guide-nav-scroller--left", left);
+    navScroller.classList.toggle("guide-nav-scroller--right", right);
+    navScroller.querySelector(".guide-nav-more--left").hidden = !left;
+    navScroller.querySelector(".guide-nav-more--right").hidden = !right;
+  }
+
+  if (nav) {
+    nav.addEventListener("scroll", updateNavEdges, { passive: true });
+    // The bar narrows when the strip's counts arrive, not only on resize.
+    if (window.ResizeObserver) {
+      new ResizeObserver(updateNavEdges).observe(nav);
+    } else {
+      window.addEventListener("resize", updateNavEdges);
+    }
+    Array.prototype.forEach.call(
+      navScroller.querySelectorAll("[data-guide-nav-more]"),
+      function (button) {
+        button.addEventListener("click", function () {
+          var direction = Number(button.getAttribute("data-guide-nav-more"));
+          var still = window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          nav.scrollBy({
+            left: direction * nav.clientWidth * 0.6,
+            behavior: still ? "auto" : "smooth",
+          });
+        });
+      },
+    );
+    updateNavEdges();
   }
 
   function update() {
@@ -724,12 +766,10 @@
       [stripButton(lens), tabButton(lens)].forEach(function (button) {
         button.classList.toggle("is-zero", !value);
       });
+      // The strip shows only an icon and a count, so its title names the lens.
       var strip = stripButton(lens);
-      if (title) {
-        strip.title = title;
-      } else {
-        strip.removeAttribute("title");
-      }
+      var label = strip.querySelector(".guide-lens-label");
+      strip.title = title || (label ? label.textContent : "");
     }
 
     // ---- Lists ----

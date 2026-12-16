@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.32.0
+
+- **A shorter section bar that never shows a scrollbar.** The guide's
+  header bar fits more chapter links and gives readers a way back to the top.
+  - The Comments, Review, and Changes buttons show their icon and count only.
+    The label stays for screen readers and shows on hover.
+  - When the guide has a front section (Executive Summary, What changed,
+    Scope), the bar opens with an **Overview** link to it, marked current
+    while the reader is anywhere in the front section.
+  - When the links still do not fit, the bar scrolls sideways without a
+    scrollbar: a fade and a small arrow mark each edge with hidden links, and
+    the arrow scrolls the bar. The current section's link is still scrolled
+    into view.
+- To adopt: refresh `process/` or `_process/` and rebuild.
+
+**Upgrade impact:** rebuild
+
 ## v0.31.0
 
 - **Small Group Topic Reference type** (`small-group`, version 1): the plan,

@@ -35,10 +35,69 @@ html {
   align-items: center;
 }
 
+/* The section bar scrolls sideways when its links do not fit, without a
+   scrollbar: a fade and a small arrow mark each edge that has hidden links.
+   guide.js sets guide-nav-scroller--left and --right. */
+.guide-nav-scroller {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 .guide-context .aira-context-nav {
+  --guide-nav-fade-left: 0px;
+  --guide-nav-fade-right: 0px;
   flex: 1 1 auto;
   min-width: 0;
   width: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--guide-nav-fade-left), #000 calc(100% - var(--guide-nav-fade-right)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--guide-nav-fade-left), #000 calc(100% - var(--guide-nav-fade-right)), transparent 100%);
+}
+
+.guide-context .aira-context-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.guide-nav-scroller--left .aira-context-nav {
+  --guide-nav-fade-left: 2.5rem;
+}
+
+.guide-nav-scroller--right .aira-context-nav {
+  --guide-nav-fade-right: 2.5rem;
+}
+
+.guide-nav-more {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--aira-radius-control);
+  background: none;
+  color: var(--aira-white);
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.guide-nav-more:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.guide-nav-more--left {
+  left: 0;
+}
+
+.guide-nav-more--right {
+  right: 0;
 }
 
 .guide-header {
@@ -795,8 +854,19 @@ tr.guide-row-block {
   color: var(--aira-white);
 }
 
+/* The buttons show an icon and a count. The label stays for screen readers,
+   and the button's title shows it on hover. */
+.guide-lens-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
 .guide-lens-separator {
-  color: rgba(255, 255, 255, 0.45);
+  display: none;
 }
 
 .guide-annotations {
@@ -1450,21 +1520,6 @@ body.guide-rail-below .guide-rail {
 @keyframes guide-sheet-in {
   from { transform: translateY(2rem); opacity: 0; }
   to { transform: none; opacity: 1; }
-}
-
-@media (max-width: 40rem) {
-  .guide-lens-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-  }
-
-  .guide-lens-separator {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -867,14 +867,24 @@ def appendices_out_of_place(sections: list[dict]) -> list[str]:
     return misplaced
 
 
-def section_nav(sections: list[dict]) -> str:
-    """Header links: one per body chapter, then one for all the appendices.
+def section_nav(sections: list[dict], front: list[dict] | None = None) -> str:
+    """Header links: Overview, one per body chapter, then one for the appendices.
 
-    The header row has room for few links, so with two or more appendices it
-    shows a single "Appendices" link to the first one; the right rail lists
-    them all while the reader is in one. A single appendix keeps its own label.
+    When the guide has a front section (Executive Summary, What changed,
+    Scope), the first link is "Overview", to its first part; it stands for
+    all of them, as the right rail's title does, so it gives the reader a way
+    back to the top. The header row has room for few links, so with two or
+    more appendices it shows a single "Appendices" link to the first one; the
+    right rail lists them all while the reader is in one. A single appendix
+    keeps its own label.
     """
     links = []
+    if front:
+        ids = " ".join(part["id"] for part in front)
+        links.append(
+            f'<a href="#{html.escape(front[0]["id"])}" '
+            f'data-guide-sections="{html.escape(ids)}">Overview</a>'
+        )
     appendices = [section for section in sections if section["appendix"]]
     for section in sections:
         if section["appendix"]:
@@ -1243,15 +1253,19 @@ def page(
   </header>
   <div class="aira-context-header guide-context">
     <div class="aira-context-inner">
-      <nav class="aira-context-nav" aria-label="Sections">
+      <div class="guide-nav-scroller">
+        <nav class="aira-context-nav" aria-label="Sections">
         {nav}
-      </nav>
+        </nav>
+        <button type="button" class="guide-nav-more guide-nav-more--left" data-guide-nav-more="-1" tabindex="-1" aria-hidden="true" hidden>&lsaquo;</button>
+        <button type="button" class="guide-nav-more guide-nav-more--right" data-guide-nav-more="1" tabindex="-1" aria-hidden="true" hidden>&rsaquo;</button>
+      </div>
       <div class="guide-lens-strip" role="group" aria-label="Annotations">
-        <button type="button" class="guide-lens-button" data-guide-lens="comments" aria-controls="guide-annotations" aria-expanded="false"><span class="guide-lens-icon" aria-hidden="true">&#x1F4AC;</span><span class="guide-lens-label">Comments</span> <span class="guide-lens-count" data-guide-count="comments">0</span></button>
+        <button type="button" class="guide-lens-button" data-guide-lens="comments" aria-controls="guide-annotations" aria-expanded="false" title="Comments"><span class="guide-lens-icon" aria-hidden="true">&#x1F4AC;</span><span class="guide-lens-label">Comments</span> <span class="guide-lens-count" data-guide-count="comments">0</span></button>
         <span class="guide-lens-separator" aria-hidden="true">&middot;</span>
-        <button type="button" class="guide-lens-button" data-guide-lens="review" aria-controls="guide-annotations" aria-expanded="false"><span class="guide-lens-icon" aria-hidden="true">&#x2691;</span><span class="guide-lens-label">Review</span> <span class="guide-lens-count" data-guide-count="review">0</span></button>
+        <button type="button" class="guide-lens-button" data-guide-lens="review" aria-controls="guide-annotations" aria-expanded="false" title="Review"><span class="guide-lens-icon" aria-hidden="true">&#x2691;</span><span class="guide-lens-label">Review</span> <span class="guide-lens-count" data-guide-count="review">0</span></button>
         <span class="guide-lens-separator" aria-hidden="true">&middot;</span>
-        <button type="button" class="guide-lens-button" data-guide-lens="changes" aria-controls="guide-annotations" aria-expanded="false"><span class="guide-lens-icon" aria-hidden="true">&#x394;</span><span class="guide-lens-label">Changes</span> <span class="guide-lens-count" data-guide-count="changes">0</span></button>
+        <button type="button" class="guide-lens-button" data-guide-lens="changes" aria-controls="guide-annotations" aria-expanded="false" title="Changes"><span class="guide-lens-icon" aria-hidden="true">&#x394;</span><span class="guide-lens-label">Changes</span> <span class="guide-lens-count" data-guide-count="changes">0</span></button>
       </div>
     </div>
   </div>
@@ -1400,7 +1414,6 @@ def main() -> int:
         print(f"Warning: [VERSION_MISMATCH] {mismatch}")
     shown = [entry for entry in entries if change_markers.is_shown(entry["marker"], current)]
     sections = guide_sections(body, config.get("navLabels", {}))
-    nav = section_nav(sections)
     assembly_name: str | None = Path(os.path.relpath(assembly, root)).as_posix()
     if assembly_name.startswith("../"):
         assembly_name = None
@@ -1411,10 +1424,12 @@ def main() -> int:
     output.parent.mkdir(parents=True, exist_ok=True)
     figure = infographic_figure(root, args.infographic, config, args.version)
     body = place_front(body, what_changed_html(shown), figure)
+    front_parts = front_list(body)
+    nav = section_nav(sections, front_parts)
     manifest = build_manifest(root, config, title, version, sections, bool(figure), assembly_name,
                               front, shown)
     document = page(title, subtitle, config, version, nav, body, "", appendix_list(sections), manifest,
-                    front_list(body), change_marker_script(shown))
+                    front_parts, change_marker_script(shown))
     duplicates = duplicate_ids(document)
     if duplicates:
         names = ", ".join(repr(name) for name in duplicates)

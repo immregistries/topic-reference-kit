@@ -9,7 +9,9 @@ project's core document, styled to match InteropHub:
 - the AIRA header, with a "Return to InteropHub" link to the project's topic;
 - the topic title, subtitle, a status tag such as DRAFT, and the version;
 - a dark, sticky section bar with one entry per top-level section, and at its
-  right end a strip that counts comments, review items, and changes;
+  right end a strip that counts comments, review items, and changes, each as
+  an icon and a count. When the entries do not fit, the bar scrolls sideways
+  without a scrollbar, with a fade and an arrow at each edge that has more;
 - a right rail for navigation only: the current section's subsections, which
   follow the reader's scroll, and links to the topic and source;
 - an [annotations panel](#annotations-panel) on the left, closed by default,
@@ -17,8 +19,9 @@ project's core document, styled to match InteropHub:
 - for a Topic Reference, a front section above Chapter 1: the status notice
   as a banner, the Executive Summary, "What changed" in this version (from the
   [change markers](#change-markers)), the primary infographic, and the Scope
-  as cards. It has no section-bar entry; while the reader is in it, the right
-  rail lists its parts, and the title links back to the top;
+  as cards. Its one section-bar entry, Overview, comes first; while the
+  reader is in it, the right rail lists its parts, and the title links back
+  to the top;
 - comments that readers add beside any paragraph, list item, quote, table, or
   diagram;
 - [Mermaid diagrams](../../guidance/Conventions.md#diagrams), drawn in the page;

@@ -68,13 +68,13 @@ if ($guideText -notmatch '<div id="document-start" class="guide-anchor"' -or
 }
 # The fixture's change markers are written into the page, and its front
 # section (status banner, Executive Summary, What changed, Scope) opens it
-# without section-bar entries.
+# with one section-bar entry, Overview, that stands for all of its parts.
 $markersMatch = [regex]::Match($guideText, '<script type="application/json" id="guide-change-markers">(.*?)</script>')
 if (-not $markersMatch.Success -or ($markersMatch.Groups[1].Value | ConvertFrom-Json).Count -ne 5 -or
     $guideText -notmatch '<div class="status-notice guide-status-banner"' -or
     $guideText -notmatch '<section id="guide-what-changed"' -or
     $guideText -notmatch 'guide-scope-card--out' -or
-    $guideText -match '<nav class="aira-context-nav"[^>]*>\s*<a href="#executive-summary"' -or
+    $guideText -notmatch '<nav class="aira-context-nav"[^>]*>\s*<a href="#executive-summary" data-guide-sections="executive-summary guide-what-changed scope">Overview</a>' -or
     $guideText -match 'guide-change-slot') {
     throw "Fixture guide is missing its change markers or front section."
 }
